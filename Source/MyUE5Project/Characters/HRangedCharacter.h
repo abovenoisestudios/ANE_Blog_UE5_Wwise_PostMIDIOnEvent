@@ -56,9 +56,9 @@ protected:
 	// FX
 
 	UPROPERTY(EditDefaultsOnly, Category = "PrimaryAttack|FX")
-	UParticleSystem* PrimaryAttackHitWorld;
+	TObjectPtr<UParticleSystem> PrimaryAttackHitWorld;
 	UPROPERTY(EditDefaultsOnly, Category = "PrimaryAttack|FX")
-	UParticleSystem* PrimaryAttackMuzzleFlash;
+	TObjectPtr<UParticleSystem> PrimaryAttackMuzzleFlash;
 
 	// PRIMARY ATTACK - FUNCTIONS
 

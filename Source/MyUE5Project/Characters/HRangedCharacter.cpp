@@ -109,7 +109,7 @@ void AHRangedCharacter::HandleOnFireWeapon(bool bLastShot)
 	const FLinearColor DebugColor = FLinearColor::MakeRandomColor();
 
 	// Fire the line trace
-	bool bHit = UKismetSystemLibrary::LineTraceSingle(this, LineStart, LineEnd,
+	const bool bHit = UKismetSystemLibrary::LineTraceSingle(this, LineStart, LineEnd,
 		UEngineTypes::ConvertToTraceType(ECC_Visibility),false,
 		TArray<AActor*>(),EDrawDebugTrace::ForDuration,OutHit, true, DebugColor, DebugColor,0.75f);
 
