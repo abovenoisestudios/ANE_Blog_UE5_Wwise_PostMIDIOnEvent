@@ -3,14 +3,14 @@
   "Platform": "Windows",
   "BasePlatform": "Windows",
   "SchemaVersion": "16",
-  "SoundBankVersion": "150",
+  "SoundBankVersion": "176",
   "SoundBanks": [
    {
     "Id": "3921814510",
     "Type": "Event",
     "GUID": "{BA141C0C-B3E5-42D7-A3BC-0841C457714E}",
     "Language": "SFX",
-    "Hash": "{23A9F2DE-18ED-6174-BF3E-89A0B72E3A4F}",
+    "Hash": "{0CC2AC45-8046-38D2-DE10-C9CB311CA8ED}",
     "ObjectPath": "Bullet_Impact",
     "ShortName": "Bullet_Impact",
     "Path": "Event/Bullet_Impact.bnk",
@@ -22,7 +22,7 @@
       "Location": "Loose",
       "ShortName": "Bullet_Impact_4.wav",
       "Path": "Media/115002319.wem",
-      "CachePath": "SFX/Bullet_Impact_4_818F3B66.wem"
+      "CachePath": "1F/{1FB40CC0-01AE-88A0-7604-AF745AD96B95}.wem"
      },
      {
       "Id": "156526235",
@@ -31,7 +31,7 @@
       "Location": "Loose",
       "ShortName": "Ricochet_2.wav",
       "Path": "Media/156526235.wem",
-      "CachePath": "SFX/Ricochet_2_818F3B66.wem"
+      "CachePath": "46/{46B20254-31F5-285A-EC5E-578E63B14AE4}.wem"
      },
      {
       "Id": "447851172",
@@ -40,7 +40,7 @@
       "Location": "Loose",
       "ShortName": "Ricochet_4.wav",
       "Path": "Media/447851172.wem",
-      "CachePath": "SFX/Ricochet_4_818F3B66.wem"
+      "CachePath": "08/{08001ACE-6C57-DB92-AA5D-B3E92488C78E}.wem"
      },
      {
       "Id": "519985874",
@@ -49,7 +49,7 @@
       "Location": "Loose",
       "ShortName": "Bullet_Impact_1.wav",
       "Path": "Media/519985874.wem",
-      "CachePath": "SFX/Bullet_Impact_1_818F3B66.wem"
+      "CachePath": "E9/{E97E185B-E3F6-4BDA-696D-21F65A1D37E3}.wem"
      },
      {
       "Id": "587256041",
@@ -58,7 +58,7 @@
       "Location": "Loose",
       "ShortName": "Bullet_Impact_3.wav",
       "Path": "Media/587256041.wem",
-      "CachePath": "SFX/Bullet_Impact_3_818F3B66.wem"
+      "CachePath": "D9/{D9C0556C-F89E-61D2-BE7C-375999DEBCB1}.wem"
      },
      {
       "Id": "595480424",
@@ -67,7 +67,7 @@
       "Location": "Loose",
       "ShortName": "Bullet_Impact_2.wav",
       "Path": "Media/595480424.wem",
-      "CachePath": "SFX/Bullet_Impact_2_818F3B66.wem"
+      "CachePath": "14/{14B40DD6-F2A5-4E02-85EF-6557C4EF7982}.wem"
      },
      {
       "Id": "644659303",
@@ -76,7 +76,7 @@
       "Location": "Loose",
       "ShortName": "Ricochet_3.wav",
       "Path": "Media/644659303.wem",
-      "CachePath": "SFX/Ricochet_3_818F3B66.wem"
+      "CachePath": "3D/{3D258B67-D411-7F1E-D6B9-36E8059A4471}.wem"
      },
      {
       "Id": "659556248",
@@ -85,7 +85,7 @@
       "Location": "Loose",
       "ShortName": "Ricochet_1.wav",
       "Path": "Media/659556248.wem",
-      "CachePath": "SFX/Ricochet_1_818F3B66.wem"
+      "CachePath": "DD/{DD4BD4DF-2612-57FE-7A22-C282E8A646D1}.wem"
      }
     ],
     "Events": [
@@ -94,7 +94,10 @@
       "Name": "Bullet_Impact",
       "ObjectPath": "\\Events\\Default Work Unit\\Bullet_Impact",
       "GUID": "{BA141C0C-B3E5-42D7-A3BC-0841C457714E}",
+      "Color": "10",
       "MaxAttenuation": "750",
+      "MaxAttenuationType": "Finite",
+      "MaxFiniteAttenuation": "750",
       "DurationType": "OneShot",
       "DurationMin": "0.23713264",
       "DurationMax": "0.27290908",
@@ -128,7 +131,7 @@
        {
         "Id": "348963605",
         "Name": "Reverb",
-        "ObjectPath": "\\Master-Mixer Hierarchy\\Default Work Unit\\Master Audio Bus\\Reverb",
+        "ObjectPath": "\\Busses\\Default Work Unit\\Master Audio Bus\\Reverb",
         "GUID": "{B45D535A-C3F8-430B-9113-2BA5966F77DD}"
        }
       ]
@@ -136,6 +139,6 @@
     ]
    }
   ],
-  "FileHash": "{B57A9A71-D45E-F029-8BAC-EE77B90E958E}"
+  "FileHash": "{25C03576-3FEB-137A-D959-2965EA35750B}"
  }
 }

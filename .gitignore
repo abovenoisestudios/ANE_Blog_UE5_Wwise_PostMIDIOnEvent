@@ -78,5 +78,7 @@ MyUE5Project_WwiseProject/.cache
 Plugins/Developer
 Plugins/Wwise
 Plugins/WwiseNiagara
+Plugins/WwiseMotionOpenXRHelpers
+PLugins/WwiseSoundEngine
 *.prof
 .idea

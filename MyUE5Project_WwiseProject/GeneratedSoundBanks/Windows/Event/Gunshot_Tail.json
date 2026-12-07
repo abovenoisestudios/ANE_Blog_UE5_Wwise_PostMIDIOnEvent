@@ -3,14 +3,14 @@
   "Platform": "Windows",
   "BasePlatform": "Windows",
   "SchemaVersion": "16",
-  "SoundBankVersion": "150",
+  "SoundBankVersion": "176",
   "SoundBanks": [
    {
     "Id": "2216140858",
     "Type": "Event",
     "GUID": "{8E665928-FCCF-4CC7-A0B1-7FE926CCBCB4}",
     "Language": "SFX",
-    "Hash": "{F1195EAD-81B6-6A7F-EF89-437DB7BD8B44}",
+    "Hash": "{C9501142-2938-EE18-33BA-BE6544951B1B}",
     "ObjectPath": "Gunshot_Tail",
     "ShortName": "Gunshot_Tail",
     "Path": "Event/Gunshot_Tail.bnk",
@@ -22,7 +22,7 @@
       "Location": "Loose",
       "ShortName": "Tail.wav",
       "Path": "Media/630956242.wem",
-      "CachePath": "SFX/Tail_C5FFC479.wem"
+      "CachePath": "E8/{E85DAEFF-9A20-7A27-5BD4-29519A5D70C2}.wem"
      }
     ],
     "Events": [
@@ -31,7 +31,10 @@
       "Name": "Gunshot_Tail",
       "ObjectPath": "\\Events\\Default Work Unit\\Gunshot_Tail",
       "GUID": "{8E665928-FCCF-4CC7-A0B1-7FE926CCBCB4}",
+      "Color": "2",
       "MaxAttenuation": "3000",
+      "MaxAttenuationType": "Finite",
+      "MaxFiniteAttenuation": "3000",
       "DurationType": "OneShot",
       "DurationMin": "2.2402735",
       "DurationMax": "2.2402735",
@@ -44,7 +47,7 @@
        {
         "Id": "348963605",
         "Name": "Reverb",
-        "ObjectPath": "\\Master-Mixer Hierarchy\\Default Work Unit\\Master Audio Bus\\Reverb",
+        "ObjectPath": "\\Busses\\Default Work Unit\\Master Audio Bus\\Reverb",
         "GUID": "{B45D535A-C3F8-430B-9113-2BA5966F77DD}"
        }
       ]
@@ -52,6 +55,6 @@
     ]
    }
   ],
-  "FileHash": "{728973B2-D8E7-2521-1D37-810C018C0BE9}"
+  "FileHash": "{EC242975-A1E7-7F38-79E9-355F402D0CA3}"
  }
 }

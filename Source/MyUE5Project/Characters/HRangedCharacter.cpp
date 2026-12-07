@@ -1,9 +1,7 @@
-
-
-
 #include "HRangedCharacter.h"
 
 #include "AkAudioEvent.h"
+#include "AkComponent.h"
 #include "AkGameplayStatics.h"
 #include "EnhancedInputSubsystems.h"
 #include "Kismet/GameplayStatics.h"
@@ -22,7 +20,7 @@ AHRangedCharacter::AHRangedCharacter()
 
 void AHRangedCharacter::FireBurstOnMIDI()
 {
-	auto* SoundEngine = IWwiseSoundEngineAPI::Get(); // Get the Wwise Sound Engine
+	const TSharedPtr<IWwiseSoundEngineAPI> SoundEngine = IWwiseSoundEngineAPI::Get(); // Get the Wwise Sound Engine
 
 	if (!SoundEngine || !SoundEngine->IsInitialized()) { return; } // Safety check
 
@@ -47,9 +45,9 @@ void AHRangedCharacter::FireBurstOnMIDI()
 		const AkUInt8 SHOT_MIDI_VELOCITY = 127;
 
 		// If this is the last shot, set its MIDI velocity to 30 so the callback triggers the tail sound
-		MidiPosts.Get()[i].NoteOnOff.byVelocity = i == (NumberOfInstancesPerBurst - 1) ? LAST_SHOT_MIDI_VELOCITY : SHOT_MIDI_VELOCITY;
-		MidiPosts.Get()[i].byType = AK_MIDI_EVENT_TYPE_NOTE_ON;
-		MidiPosts.Get()[i].byChan = 0;
+		MidiPosts.Get()[i].midiEvent.NoteOnOff.byVelocity = i == (NumberOfInstancesPerBurst - 1) ? LAST_SHOT_MIDI_VELOCITY : SHOT_MIDI_VELOCITY;
+		MidiPosts.Get()[i].midiEvent.byType = AK_MIDI_EVENT_TYPE_NOTE_ON;
+		MidiPosts.Get()[i].midiEvent.byChan = 0;
 		MidiPosts.Get()[i].uOffset = InstanceOffset;
 		InstanceOffset += OffsetSamples;
 	}
@@ -64,7 +62,7 @@ void AHRangedCharacter::FireBurstOnMIDI()
 		NumberOfInstancesPerBurst, false, AK_MIDIEvent | AK_EndOfEvent, &OnPostMidiCallback, &OnFireWeapon);
 }
 
-void AHRangedCharacter::OnPostMidiCallback(AkCallbackType CallbackType, AkCallbackInfo* CallbackInfo)
+void AHRangedCharacter::OnPostMidiCallback(AkCallbackType CallbackType, AkEventCallbackInfo* EventInfo, void* CallbackInfo, void* Cookie)
 {
 	if (CallbackType != AK_MIDIEvent) { return; }
 
@@ -73,7 +71,7 @@ void AHRangedCharacter::OnPostMidiCallback(AkCallbackType CallbackType, AkCallba
 	{
 		// MidiCallbackInfo is not a UOBJECT so it can't use Cast<>() to cast to a FOnFireWeapon type. Native C++ static_cast<>() is required here.
 		// It is important to know which type of data is sent as a pCookie from the AK::SoundEngine::PostMIDIOnEvent()
-		if (const auto* OnFireWeaponDelegate = static_cast<FOnFireWeapon*>(MidiCallbackInfo->pCookie))
+		if (const auto* OnFireWeaponDelegate = static_cast<FOnFireWeapon*>(Cookie))
 		{
 			// Check if its the last shot
 			bool bLastShot = MidiCallbackInfo->midiEvent.NoteOnOff.byVelocity < 127;
@@ -159,7 +157,7 @@ void AHRangedCharacter::PostInitializeComponents()
 
 void AHRangedCharacter::EndPlay(const EEndPlayReason::Type EndPlayReason)
 {
-	if (auto* SoundEngine = IWwiseSoundEngineAPI::Get())
+	if (const TSharedPtr<IWwiseSoundEngineAPI> SoundEngine = IWwiseSoundEngineAPI::Get())
 	{
 		// Stops all the Midi sequences immediately
 		SoundEngine->StopMIDIOnEvent(AK_INVALID_UNIQUE_ID, AkWeaponAudioComponent->GetAkGameObjectID());

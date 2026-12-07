@@ -12,8 +12,9 @@ public class MyUE5Project : ModuleRules
 			"Core",
 			"CoreUObject",
 			"Engine",
-			"InputCore",
 			"EnhancedInput",
+			"InputCore",
+			
 			"AkAudio", // Wwise Dependency
 			"WwiseSoundEngine", // Wwise Dependency
 		});

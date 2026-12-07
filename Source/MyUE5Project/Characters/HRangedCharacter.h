@@ -1,13 +1,13 @@
-
 #pragma once
 
-#include "AkComponent.h"
 #include "AkGameplayTypes.h"
 #include "CoreMinimal.h"
 #include "GameFramework/Character.h"
 
 #include "HRangedCharacter.generated.h"
 
+class UAkAudioEvent;
+class UAkComponent;
 class UInputMappingContext;
 class UParticleSystem;
 
@@ -27,7 +27,7 @@ protected:
 	// COMPONENTS
 
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
-	UAkComponent* AkWeaponAudioComponent;
+	TObjectPtr<UAkComponent> AkWeaponAudioComponent;
 
 	// PRIMARY ATTACK
 
@@ -44,11 +44,11 @@ protected:
 	// Wwise Events
 
 	UPROPERTY(EditAnywhere, Category = "PrimaryAttack")
-	UAkAudioEvent* GunshotOnMidiAudioEvent;
+	TObjectPtr<UAkAudioEvent> GunshotOnMidiAudioEvent;
 	UPROPERTY(EditAnywhere, Category = "PrimaryAttack")
-	UAkAudioEvent* GunshotTailAudioEvent;
+	TObjectPtr<UAkAudioEvent> GunshotTailAudioEvent;
 	UPROPERTY(EditAnywhere, Category = "PrimaryAttack")
-	UAkAudioEvent* BulletHitAudioEvent;
+	TObjectPtr<UAkAudioEvent> BulletHitAudioEvent;
     // The current playing ID
 	UPROPERTY(VisibleAnywhere, Category = "PrimaryAttack")
 	int32 CurrentPlayingID = 0;
@@ -71,9 +71,11 @@ protected:
 	 * This function can't have the UFUNCTION macro because its parameters are not UOBJECTS
 	 * C++ Only
 	 * @param CallbackType Callback Type
+	 * @param EventInfo Event Info
 	 * @param CallbackInfo Callback Info Structure
+	 * @param Cookie Cookie
 	 */
-	static void OnPostMidiCallback(AkCallbackType CallbackType, AkCallbackInfo* CallbackInfo); // [2]
+	static void OnPostMidiCallback(AkCallbackType CallbackType, AkEventCallbackInfo* EventInfo, void* CallbackInfo, void* Cookie); // [2]
 
 	/**
 	 * Bounded to OnFireWeapon in AHRangedCharacter::PostInitializeComponents()

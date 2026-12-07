@@ -3,11 +3,11 @@
   "Platform": {
    "Name": "Windows",
    "BasePlatform": "Windows",
-   "Generator": "2023.1.1.8417"
+   "Generator": "2026.1.5.9357"
   },
   "RootPaths": {
    "ProjectRoot": "../..",
-   "SourceFilesRoot": "../../.cache/Windows",
+   "SourceFilesRoot": "../../.cache",
    "SoundBanksRoot": ".",
    "ExternalSourcesInputFile": "",
    "ExternalSourcesOutputRoot": "."
@@ -30,8 +30,9 @@
    "MaxAttenuationInfo": "true",
    "EstimatedDurationInfo": "true",
    "PrintObjectGuid": "true",
-   "PrintObjectPath": "true"
+   "PrintObjectPath": "true",
+   "PrintObjectColor": "true"
   },
-  "FileHash": "{636B487D-6702-38BF-748A-DF195E0938FA}"
+  "FileHash": "{AD4EBD4D-2795-3F55-E56B-699FE5E221F7}"
  }
 }

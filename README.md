@@ -8,8 +8,8 @@ Created By: Horacio Valdivieso\
 [LinkedIn](https://www.linkedin.com/in/horaciovaldivieso/)
 
 ---
-_Unreal Engine Version: **5.3.2**_\
-_Wwise Version: **2023.1.1.8417**_
+_Unreal Engine Version: **5.8.4*_\
+_Wwise Version: **2026.1.5.9357**_
 
 ### **English:**
 This repository contains an Unreal Engine 5 project, and a Wwise project.
@@ -80,7 +80,35 @@ Disfruta!
 
 ## C++ Implementation
 
-![](Images/9_OnPostMIDICallback.cpp.png)
+``` cpp title="HRangedCharacter.cpp"
+void AHRangedCharacter::OnPostMidiCallback(AkCallbackType CallbackType, AkEventCallbackInfo* EventInfo, void* CallbackInfo, void* Cookie)
+{
+	if (CallbackType != AK_MIDIEvent) { return; }
+
+	const AkMIDIEventCallbackInfo* MidiCallbackInfo = static_cast<AkMIDIEventCallbackInfo*>(CallbackInfo);
+	if (MidiCallbackInfo->midiEvent.byType == AK_MIDI_EVENT_TYPE_NOTE_ON)
+	{
+		// MidiCallbackInfo is not a UOBJECT so it can't use Cast<>() to cast to a FOnFireWeapon type. Native C++ static_cast<>() is required here.
+		// It is important to know which type of data is sent as a pCookie from the AK::SoundEngine::PostMIDIOnEvent()
+		if (const auto* OnFireWeaponDelegate = static_cast<FOnFireWeapon*>(Cookie))
+		{
+			// Check if its the last shot
+			bool bLastShot = MidiCallbackInfo->midiEvent.NoteOnOff.byVelocity < 127;
+
+			/*
+			 * IMPORTANT!
+			 * This callback runs on the Audio Thread. It uses a Lambda expression.
+			 * Using this AsyncTask makes sure that any function that binds to this delegate (OnFireWeaponDelegate) runs on the Game Thread.
+			 * Animations and Particle Effects will crash the game if they are called from outside the Game Thread.
+			 */
+			AsyncTask(ENamedThreads::GameThread, [OnFireWeaponDelegate = MoveTempIfPossible(OnFireWeaponDelegate), bLastShot]() mutable
+			{
+				OnFireWeaponDelegate->Broadcast(bLastShot);
+			});
+		}
+	}
+}
+```
 
 ## Blueprint Implementation
 

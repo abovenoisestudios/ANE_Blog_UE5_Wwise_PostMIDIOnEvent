@@ -3,14 +3,14 @@
   "Platform": "Mac",
   "BasePlatform": "Mac",
   "SchemaVersion": "16",
-  "SoundBankVersion": "150",
+  "SoundBankVersion": "176",
   "SoundBanks": [
    {
     "Id": "348963605",
     "Type": "Bus",
     "GUID": "{B45D535A-C3F8-430B-9113-2BA5966F77DD}",
     "Language": "SFX",
-    "Hash": "{411160D8-EF38-68A6-6D79-6FA944673CF4}",
+    "Hash": "{185C303C-FA8B-DFA1-2E6A-CD9F2BD3E09A}",
     "ObjectPath": "Reverb",
     "ShortName": "Reverb",
     "Path": "Bus/Reverb.bnk",
@@ -30,8 +30,9 @@
      {
       "Id": "348963605",
       "Name": "Reverb",
-      "ObjectPath": "\\Master-Mixer Hierarchy\\Default Work Unit\\Master Audio Bus\\Reverb",
+      "ObjectPath": "\\Busses\\Default Work Unit\\Master Audio Bus\\Reverb",
       "GUID": "{B45D535A-C3F8-430B-9113-2BA5966F77DD}",
+      "MaxAttenuationType": "Infinite",
       "PluginRefs": {
        "ShareSets": [
         {
@@ -43,6 +44,6 @@
     ]
    }
   ],
-  "FileHash": "{D7742A2B-37FE-346A-8CB9-7277BD708540}"
+  "FileHash": "{C5362AD6-202F-6827-6389-55323870E6FC}"
  }
 }

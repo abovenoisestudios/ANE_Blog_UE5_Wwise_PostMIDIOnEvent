@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<WwiseDocument Type="WorkUnit" ID="{3040F560-F6CB-4F97-8527-1B7252ACD25B}" SchemaVersion="119">
-	<AudioObjects>
+<WwiseDocument Type="WorkUnit" ID="{3040F560-F6CB-4F97-8527-1B7252ACD25B}" SchemaVersion="139">
+	<Containers>
 		<WorkUnit Name="Gunshots" ID="{3040F560-F6CB-4F97-8527-1B7252ACD25B}" PersistMode="Standalone">
 			<ChildrenList>
 				<BlendContainer Name="Gunshot_MIDI" ID="{AA1DFB77-B792-4F39-AE8B-7C7C205468B0}" ShortID="223973290">
@@ -828,5 +828,5 @@
 				</BlendContainer>
 			</ChildrenList>
 		</WorkUnit>
-	</AudioObjects>
+	</Containers>
 </WwiseDocument>
